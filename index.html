@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apache Roller — UML & Refactoring Showcase (Team 21)</title>
+    <meta
+      name="description"
+      content="Clean, browsable showcase of UML diagrams and before/after refactoring code embeddings for identified design smells in Apache Roller."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Prism (syntax highlighting) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Sidebar navigation">
+        <div class="sidebar__brand">
+          <div class="brand__title">Team 21</div>
+          <div class="brand__subtitle">Apache Roller · UML & Refactoring</div>
+        </div>
+
+        <div class="sidebar__controls">
+          <label class="search">
+            <span class="sr-only">Search</span>
+            <input id="search" type="search" placeholder="Search smells…" autocomplete="off" />
+          </label>
+
+          <button id="toggleTheme" class="btn btn--ghost" type="button" aria-pressed="false">
+            Toggle theme
+          </button>
+        </div>
+
+        <nav class="nav">
+          <a class="nav__link" href="#uml">UML diagrams</a>
+          <div class="nav__section-title">Design smells</div>
+          <div id="smellNav" class="nav__list" role="list"></div>
+        </nav>
+
+        <div class="sidebar__footer">
+          <div class="muted">
+            Data source: <code>docs/task2/design_smells.md</code> + repo diffs.
+          </div>
+        </div>
+      </aside>
+
+      <main id="content" class="content" tabindex="-1">
+        <header class="page-header">
+          <h1>Apache Roller Analysis & Refactoring</h1>
+          <p class="lede">
+            UML diagrams + <strong>before/after</strong> code embeddings for each identified design
+            smell. Implemented refactorings are pulled from the current workspace changes; the
+            remaining items show <strong>proposed refactorings</strong>.
+          </p>
+        </header>
+
+        <section id="uml" class="section">
+          <div class="section__header">
+            <h2>UML diagrams</h2>
+            <p class="muted">From Task 1 (AI + Manual). Click to open full size.</p>
+          </div>
+          <div id="umlGrid" class="grid grid--uml"></div>
+        </section>
+
+        <section id="smells" class="section">
+          <div class="section__header">
+            <h2>Design smells</h2>
+            <p class="muted">
+              Each smell includes a short description and a Before/After code embedding.
+            </p>
+          </div>
+          <div id="smellList" class="stack"></div>
+        </section>
+
+        <footer class="page-footer">
+          <div class="muted">
+            Tip: serve locally from <code>docs/site</code> using
+            <code>python3 -m http.server</code>.
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="imageDialog" class="img-dialog" aria-label="Image preview">
+      <button id="closeDialog" class="btn btn--ghost img-dialog__close" type="button">
+        Close
+      </button>
+      <img id="dialogImg" alt="" />
+      <div id="dialogCaption" class="img-dialog__caption muted"></div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

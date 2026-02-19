@@ -1,0 +1,310 @@
+{
+  "uml": [
+    {
+      "title": "User subsystem UML (AI)",
+      "src": "../task1-user/user_uml_ai.png",
+      "alt": "User subsystem UML AI",
+      "caption": "AI-generated class diagram (Task 1)"
+    },
+    {
+      "title": "User subsystem UML (Manual)",
+      "src": "../task1-user/user_uml_manual.png",
+      "alt": "User subsystem UML manual",
+      "caption": "Manually created class diagram (Task 1)"
+    },
+    {
+      "title": "Weblog subsystem UML (AI)",
+      "src": "../task1-weblog/weblog_uml_ai.png",
+      "alt": "Weblog subsystem UML AI",
+      "caption": "AI-generated class diagram (Task 1)"
+    },
+    {
+      "title": "Weblog subsystem UML (Manual)",
+      "src": "../task1-weblog/weblog_uml_manual.png",
+      "alt": "Weblog subsystem UML manual",
+      "caption": "Manually created class diagram (Task 1)"
+    },
+    {
+      "title": "Search subsystem UML (AI)",
+      "src": "../task1_search/search_uml_ai.svg",
+      "alt": "Search subsystem UML AI",
+      "caption": "AI-generated class diagram (Task 1)"
+    },
+    {
+      "title": "Search subsystem UML (Manual)",
+      "src": "../task1_search/search_uml_human.png",
+      "alt": "Search subsystem UML manual",
+      "caption": "Manually created class diagram (Task 1)"
+    }
+  ],
+  "smells": [
+    {
+      "id": "smell-01",
+      "number": "1",
+      "title": "God Class / Brain Methods",
+      "impact": "HIGH",
+      "status": "implemented",
+      "description": "Large, multi-responsibility classes and brain methods that are difficult to understand, test, and change. (Implemented here as partial remediation via safer resource handling + constant extraction in hotspot classes.)",
+      "links": [
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" },
+        {
+          "label": "DatabaseInstaller.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/startup/DatabaseInstaller.java"
+        }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Hotspot excerpt (pre-refactor)",
+        "src": "./data/snippets/smell-01-before.java"
+      },
+      "after": {
+        "label": "Hotspot excerpt (post-refactor)",
+        "src": "./data/snippets/smell-01-after.java"
+      }
+    },
+    {
+      "id": "smell-02",
+      "number": "2",
+      "title": "Hub-Like Dependency / Service Locator Anti-Pattern",
+      "impact": "HIGH",
+      "status": "proposed",
+      "description": "A central hub aggregates many managers (high coupling) and exposes them via getters, amplifying ripple effects and making tests harder. Proposed fix: narrower subsystem facades + direct injection.",
+      "links": [
+        { "label": "WebloggerImpl.java", "href": "../../app/src/main/java/org/apache/roller/weblogger/business/WebloggerImpl.java" },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Long-parameter constructor + hub fields (current)",
+        "src": "./data/snippets/smell-02-before.java"
+      },
+      "after": {
+        "label": "Proposed: parameter object + subsystem facades",
+        "src": "./data/snippets/smell-02-after.java"
+      }
+    },
+    {
+      "id": "smell-03",
+      "number": "3",
+      "title": "Feature Envy / Cyclic Dependencies (POJOs ↔ business layer)",
+      "impact": "HIGH",
+      "status": "proposed",
+      "description": "Domain objects call into the business layer (often via WebloggerFactory), creating cycles and hidden I/O in seemingly 'simple' getters. Proposed fix: move those methods into services and keep POJOs persistence-focused.",
+      "links": [
+        { "label": "Weblog.java", "href": "../../app/src/main/java/org/apache/roller/weblogger/pojos/Weblog.java" },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Entity method calling ThemeManager via WebloggerFactory",
+        "src": "./data/snippets/smell-03-before.java"
+      },
+      "after": {
+        "label": "Proposed: ThemeService/WeblogService handles lookups",
+        "src": "./data/snippets/smell-03-after.java"
+      }
+    },
+    {
+      "id": "smell-04",
+      "number": "4",
+      "title": "Broken Modularization — JPAWeblogEntryManagerImpl",
+      "impact": "HIGH",
+      "status": "proposed",
+      "description": "A single implementation handles entries, categories, comments, tags, hit counts, and statistics. Proposed fix: extract focused managers/services and keep a small coordinating entry manager.",
+      "links": [
+        {
+          "label": "JPAWeblogEntryManagerImpl.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/jpa/JPAWeblogEntryManagerImpl.java"
+        },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Current class excerpt (mixed responsibilities)",
+        "src": "./data/snippets/smell-04-before.java"
+      },
+      "after": {
+        "label": "Proposed: extracted interfaces/managers",
+        "src": "./data/snippets/smell-04-after.java"
+      }
+    },
+    {
+      "id": "smell-05",
+      "number": "5",
+      "title": "Interface Bloat — UserManager",
+      "impact": "MEDIUM",
+      "status": "proposed",
+      "description": "A wide interface mixes user CRUD, role management, permission workflows, and search. Proposed fix: split by responsibility (ISP) and keep a narrow UserManager.",
+      "links": [
+        { "label": "UserManager.java", "href": "../../app/src/main/java/org/apache/roller/weblogger/business/UserManager.java" },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Current interface excerpt (mixed concerns)",
+        "src": "./data/snippets/smell-05-before.java"
+      },
+      "after": {
+        "label": "Proposed: split interfaces",
+        "src": "./data/snippets/smell-05-after.java"
+      }
+    },
+    {
+      "id": "smell-06",
+      "number": "6",
+      "title": "Long Parameter Lists / Missing Abstraction",
+      "impact": "MEDIUM",
+      "status": "proposed",
+      "description": "Constructors/methods with many parameters indicate missing parameter objects and harder evolution/testing. Proposed fix: parameter objects + builders where appropriate.",
+      "links": [
+        { "label": "WebloggerImpl.java", "href": "../../app/src/main/java/org/apache/roller/weblogger/business/WebloggerImpl.java" },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Constructor signature (19+ parameters)",
+        "src": "./data/snippets/smell-06-before.java"
+      },
+      "after": {
+        "label": "Proposed: parameter object (WebloggerComponents)",
+        "src": "./data/snippets/smell-06-after.java"
+      }
+    },
+    {
+      "id": "smell-07",
+      "number": "7",
+      "title": "Deficient Encapsulation — Abstract Class Constructors",
+      "impact": "MEDIUM",
+      "status": "proposed",
+      "description": "Public constructors on abstract classes allow awkward instantiation patterns and leak hierarchy details. Proposed fix: use protected constructors and factories.",
+      "links": [
+        {
+          "label": "IndexOperation.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/search/lucene/IndexOperation.java"
+        },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Current abstract constructor (public)",
+        "src": "./data/snippets/smell-07-before.java"
+      },
+      "after": {
+        "label": "Proposed: protected constructor + factories",
+        "src": "./data/snippets/smell-07-after.java"
+      }
+    },
+    {
+      "id": "smell-08",
+      "number": "8",
+      "title": "Unnecessary Abstraction / Singleton Misuse",
+      "impact": "MEDIUM",
+      "status": "proposed",
+      "description": "Singleton patterns and global access add hidden state and reduce testability. Proposed fix: dependency injection (Guice) + stateless services where possible.",
+      "links": [
+        {
+          "label": "PingQueueProcessor.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/pings/PingQueueProcessor.java"
+        },
+        { "label": "Manual smell report", "href": "../task2/design_smells.md" }
+      ],
+      "language": "java",
+      "before": {
+        "label": "Singleton + WebloggerFactory access (current)",
+        "src": "./data/snippets/smell-08-before.java"
+      },
+      "after": {
+        "label": "Proposed: @Singleton with injected dependencies",
+        "src": "./data/snippets/smell-08-after.java"
+      }
+    },
+    {
+      "id": "smell-09",
+      "number": "9",
+      "title": "Empty Method Bodies",
+      "impact": "LOW",
+      "status": "implemented",
+      "description": "No-op methods hide missing behavior and can mislead callers. Implemented fix: replace no-ops with explicit UnsupportedOperationException for derived fields.",
+      "links": [
+        { "label": "Weblog.java", "href": "../../app/src/main/java/org/apache/roller/weblogger/pojos/Weblog.java" },
+        { "label": "WeblogEntry.java", "href": "../../app/src/main/java/org/apache/roller/weblogger/pojos/WeblogEntry.java" }
+      ],
+      "language": "java",
+      "before": { "label": "No-op setters (pre-refactor)", "src": "./data/snippets/smell-09-before.java" },
+      "after": { "label": "Explicit exceptions (post-refactor)", "src": "./data/snippets/smell-09-after.java" }
+    },
+    {
+      "id": "smell-10",
+      "number": "10",
+      "title": "Resource Management Issues (try-with-resources)",
+      "impact": "LOW",
+      "status": "implemented",
+      "description": "Unclosed resources can leak file handles and DB resources. Implemented fix: wrap streams and JDBC statements in try-with-resources blocks.",
+      "links": [
+        {
+          "label": "DatabaseInstaller.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/startup/DatabaseInstaller.java"
+        },
+        {
+          "label": "SharedThemeFromDir.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/themes/SharedThemeFromDir.java"
+        },
+        {
+          "label": "JPAMediaFileManagerImpl.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/jpa/JPAMediaFileManagerImpl.java"
+        }
+      ],
+      "language": "java",
+      "before": { "label": "Manual resource handling (pre-refactor)", "src": "./data/snippets/smell-10-before.java" },
+      "after": { "label": "try-with-resources (post-refactor)", "src": "./data/snippets/smell-10-after.java" }
+    },
+    {
+      "id": "smell-11",
+      "number": "11",
+      "title": "Magic Strings / Duplicate Literals",
+      "impact": "LOW",
+      "status": "implemented",
+      "description": "Duplicated string literals are hard to refactor safely and easy to typo. Implemented fix: extract repeated strings into named constants.",
+      "links": [
+        {
+          "label": "JPAUserManagerImpl.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/jpa/JPAUserManagerImpl.java"
+        },
+        {
+          "label": "LuceneIndexManager.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/search/lucene/LuceneIndexManager.java"
+        },
+        {
+          "label": "DatabaseInstaller.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/startup/DatabaseInstaller.java"
+        }
+      ],
+      "language": "java",
+      "before": { "label": "Repeated literals (pre-refactor)", "src": "./data/snippets/smell-11-before.java" },
+      "after": { "label": "Named constants (post-refactor)", "src": "./data/snippets/smell-11-after.java" }
+    },
+    {
+      "id": "smell-12",
+      "number": "12",
+      "title": "Generic Exception Usage",
+      "impact": "LOW",
+      "status": "implemented",
+      "description": "Catching/throwing generic Exception hides intent and makes error handling inconsistent. Implemented fix: use specific exception types and clearer error propagation.",
+      "links": [
+        { "label": "Manager.java", "href": "../../app/src/main/java/org/apache/roller/planet/business/Manager.java" },
+        {
+          "label": "FileContentManagerImpl.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/FileContentManagerImpl.java"
+        },
+        {
+          "label": "ThemeManagerImpl.java",
+          "href": "../../app/src/main/java/org/apache/roller/weblogger/business/themes/ThemeManagerImpl.java"
+        }
+      ],
+      "language": "java",
+      "before": { "label": "throws Exception / catch Exception (pre-refactor)", "src": "./data/snippets/smell-12-before.java" },
+      "after": { "label": "Specific exceptions (post-refactor)", "src": "./data/snippets/smell-12-after.java" }
+    }
+  ]
+}
+
